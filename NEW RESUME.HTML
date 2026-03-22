@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Muskan Goel — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+
+    /* ===========================
+       CSS VARIABLES
+    =========================== */
+    :root {
+      --purple:       #5c2d82;
+      --purple-light: #f3ecfa;
+      --gold:         #b8962e;
+      --dark:         #1e1e1e;
+      --grey:         #555;
+      --border:       #e0d4ed;
+      --bg:           #faf9fb;
+      --white:        #ffffff;
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      background-color: var(--bg);
+      color: var(--dark);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ===========================
+       NAVIGATION — element selector
+    =========================== */
+    nav {
+      background-color: var(--purple);
+      padding: 0 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      height: 58px;
+    }
+
+    /* ID selector for brand name */
+    #nav-brand {
+      color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    /* element + class selector for nav links */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul li a {
+      color: #d8bfee;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: white;
+    }
+
+    /* ===========================
+       HERO SECTION — ID selector
+    =========================== */
+    #hero {
+      background-color: var(--purple);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+      padding: 60px 80px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    /* CLASS selector for photo */
+    .profile-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--gold);
+      flex-shrink: 0;
+      background-color: #7a3da8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: white;
+    }
+
+    .hero-info h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-info .tagline {
+      color: #d8bfee;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+
+    .hero-info .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.82rem;
+      color: #c9a8e4;
+    }
+
+    .hero-info .contact-bar a {
+      color: #c9a8e4;
+      text-decoration: none;
+    }
+
+    .hero-info .contact-bar a:hover {
+      color: white;
+    }
+
+    /* ===========================
+       PAGE WRAPPER
+    =========================== */
+    .page {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* ===========================
+       SHARED CARD STYLE — class selector
+    =========================== */
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 26px 22px;
+      margin-bottom: 26px;
+    }
+
+    /* Section headings inside cards */
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    /* Gold accent line under h2 — pseudo element */
+    .card h2::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 2px;
+      background-color: var(--gold);
+      margin-top: 6px;
+    }
+
+    /* ===========================
+       SIDEBAR — LEFT COLUMN
+    =========================== */
+
+    /* About text */
+    .card p {
+      font-size: 0.88rem;
+      color: var(--grey);
+      line-height: 1.75;
+    }
+
+    /* Contact list */
+    .contact-list {
+      list-style: none;
+    }
+
+    .contact-list li {
+      font-size: 0.85rem;
+      color: var(--grey);
+      padding: 6px 0;
+      border-bottom: 1px solid #f0e8f8;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .contact-list li:last-child {
+      border-bottom: none;
+    }
+
+    .contact-list li a {
+      color: var(--purple);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-list li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Skill tags */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tags span {
+      background-color: var(--purple-light);
+      color: var(--purple);
+      font-size: 0.78rem;
+      padding: 5px 13px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      font-weight: 400;
+    }
+
+    /* Languages */
+    .lang-list {
+      list-style: none;
+    }
+
+    .lang-list li {
+      font-size: 0.85rem;
+      color: var(--grey);
+      padding: 5px 0;
+      border-bottom: 1px solid #f0e8f8;
+    }
+
+    .lang-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Profiles / Links */
+    .profile-links a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--purple);
+      text-decoration: none;
+      padding: 7px 0;
+      border-bottom: 1px solid #f0e8f8;
+    }
+
+    .profile-links a:last-child {
+      border-bottom: none;
+    }
+
+    .profile-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ===========================
+       MAIN CONTENT — RIGHT COLUMN
+    =========================== */
+
+    /* Education entries */
+    .edu-entry {
+      margin-bottom: 20px;
+      padding-left: 14px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .edu-entry h3 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .edu-entry .institute {
+      font-size: 0.84rem;
+      color: var(--grey);
+    }
+
+    .edu-entry .result {
+      font-size: 0.84rem;
+      color: var(--purple);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Achievement entries */
+    .achiev-entry {
+      margin-bottom: 18px;
+      padding-left: 14px;
+      border-left: 3px solid var(--purple);
+    }
+
+    .achiev-entry h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+
+    .achiev-entry p {
+      font-size: 0.86rem;
+      color: var(--grey);
+      line-height: 1.7;
+    }
+
+    /* ===========================
+       FOOTER — element selector
+    =========================== */
+    footer {
+      text-align: center;
+      padding: 22px;
+      font-size: 0.78rem;
+      color: #bbb;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      font-family: 'Lato', sans-serif;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <span id="nav-brand">Muskan Goel</span>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div id="hero">
+
+    <!--
+      TO ADD YOUR PHOTO:
+      1. Save your photo as "muskan.jpg" in the same folder as this file
+      2. Replace the text "MG" below with: <img src="muskan.jpg" alt="Muskan Goel"/>
+      3. Remove the class "profile-photo" from the div and put it on the img tag instead
+    -->
+    <div class="PROFILE PHOTO"><img src="professional photo.jpeg" height="200PX"></div>
+
+    <div class="hero-info">
+      <h1>Muskan Goel</h1>
+      <p class="tagline">BCom Hons DU &nbsp;·&nbsp; BBA Digital Business &amp; Entrepreneurship IIM BANGLORE &nbsp;·&nbsp;</p>
+      <div class="contact-bar">
+        <span>📧 <a href="mailto:goelmuskan30@gmail.com">goelmuskan30@gmail.com</a></span>
+        <span>📞 9811376331</span>
+        <span>📍 Delhi, India</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── TWO-COLUMN LAYOUT ── -->
+  <div class="page">
+
+    <!-- ════ LEFT SIDEBAR ════ -->
+    <div class="sidebar">
+
+      <!-- About -->
+      <div class="card" id="about">
+        <h2>About Me</h2>
+        <p>
+          I am a second-year BCom Hons student at Mata Sundri College, University of Delhi, and also pursuing BBA in Digital Business and Entrepreneurship from IIM Bangalore. I am passionate about entrepreneurship, product design, and problem solving. I actively participate in case competitions and love learning beyond the classroom.
+        </p>
+      </div>
+
+      <!-- Skills -->
+      <div class="card" id="skills">
+        <h2>Skills</h2>
+        <div class="skill-tags">
+          <span>Leadership</span>
+          <span>Communication</span>
+          <span>MS Office</span>
+          <span>Problem Solving</span>
+          <span>Product Designing</span>
+          <span>Generative AI</span>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="card">
+        <h2>Languages</h2>
+        <ul class="lang-list">
+          <li>English — Fluent</li>
+          <li>Hindi — Fluent</li>
+        </ul>
+      </div>
+
+      <!-- My Profiles -->
+      <div class="card">
+        <h2>My Profiles</h2>
+        <div class="profile-links">
+          <a href="https://linkedin.com/in/muskangoel" target="_blank">💼 LinkedIn</a>
+          <a href="https://instagram.com/muskangoel" target="_blank">📸 Instagram</a>
+          <a href="mailto:goelmuskan30@gmail.com">✉️ Gmail</a>
+        </div>
+        <p style="font-size:0.72rem; color:#bbb; margin-top:10px;">Update links with your actual profile URLs.</p>
+      </div>
+
+      <!-- Contact -->
+      <div class="card" id="contact">
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li>📧 <a href="mailto:goelmuskan30@gmail.com">goelmuskan30@gmail.com</a></li>
+          <li>📞 9811376331</li>
+          <li>📍 Delhi, India</li>
+        </ul>
+      </div>
+
+    </div>
+    <!-- end sidebar -->
+
+    <!-- ════ RIGHT MAIN CONTENT ════ -->
+    <div class="main">
+
+      <!-- Education -->
+      <div class="card" id="education">
+        <h2>Education</h2>
+
+        <div class="edu-entry">
+          <h3>BBA — Digital Business and Entrepreneurship</h3>
+          <p class="institute">Indian Institute of Management, Bangalore</p>
+          <p class="result">Status: Pursuing</p>
+        </div>
+
+        <div class="edu-entry">
+          <h3>Bachelor of Commerce (Hons)</h3>
+          <p class="institute">Mata Sundri College, University of Delhi &nbsp;·&nbsp; 2nd Year</p>
+          <p class="result">CGPA: 8.0</p>
+        </div>
+
+        <div class="edu-entry">
+          <h3>Class 12th — Commerce with Maths</h3>
+          <p class="institute">Hans Raj Model School, Delhi &nbsp;·&nbsp; CBSE</p>
+          <p class="result">Score: 90%</p>
+        </div>
+
+        <div class="edu-entry">
+          <h3>Class 10th</h3>
+          <p class="institute">Hans Raj Model School, Delhi &nbsp;·&nbsp; CBSE</p>
+        </div>
+
+      </div>
+
+      <!-- Achievements -->
+      <div class="card" id="achievements">
+        <h2>Achievements &amp; Activities</h2>
+
+        <div class="achiev-entry">
+          <h3>Case Competition Finalist</h3>
+          <p>Actively participated in multiple case competitions and reached the finals in two of them, demonstrating strong analytical thinking and presentation skills.</p>
+        </div>
+
+        <div class="achiev-entry">
+          <h3>Generative AI Certification — Internshala</h3>
+          <p>Completed a certified course on Generative AI, gaining hands-on knowledge of modern AI tools and their real-world applications in business.</p>
+        </div>
+
+        <div class="achiev-entry">
+          <h3>Volunteer — Vishalakshi Foundation</h3>
+          <p>Contributed to the NGO's community outreach and social welfare initiatives, working towards meaningful change at the grassroots level.</p>
+        </div>
+
+        <div class="achiev-entry">
+          <h3>Academic Excellence — Class 12th</h3>
+          <p>Scored 90% in CBSE Class 12th Commerce with Maths from Hans Raj Model School, Delhi.</p>
+        </div>
+
+      </div>
+
+    </div>
+    <!-- end main -->
+
+  </div>
+  <!-- end page -->
+
+  <footer>
+    &copy; 2026 Muskan Goel &nbsp;·&nbsp; Delhi, India
+  </footer>
+
+</body>
+</html>
